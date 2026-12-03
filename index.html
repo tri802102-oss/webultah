@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020617">
+<title>For You, Chatrine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<div class="sky" aria-hidden="true"><div id="stars"></div><div id="sparkles"></div><div id="fallingStars"></div><div id="dust"></div><div class="constellation c1"></div><div class="constellation c2"></div></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- STAGE 1: STAR ORBIT LOADING -->
+<div class="gate-stage loading-stage" id="loadingStage" aria-hidden="false">
+  <div class="orbit-loader" aria-hidden="true">
+    <div class="orbit orbit-a"><span>✦</span><i>✧</i></div>
+    <div class="orbit orbit-b"><span>✧</span><i>✦</i><b>·</b></div>
+    <div class="orbit orbit-c"><span>✦</span><i>·</i><b>✧</b></div>
+    <div class="orbit-center">✦</div>
+  </div>
+  <p class="loading-text" id="loadingText">loading your surprise</p>
+</div>
+
+<!-- STAGE 1B: PIN LOCK -->
+<div class="gate-stage pin-stage hidden-stage" id="pinStage" aria-hidden="true">
+  <div class="pin-stage-inner">
+    <div class="pin-emblem"><span>✦</span><i>✧</i><b>✦</b></div>
+    <p class="eyebrow" id="openingTitle">FOR YOU, CHATRINE</p>
+    <h1>Enter the <em>secret code</em></h1>
+    <p class="sub" id="openingSubtitle">A little surprise is waiting for you.</p>
+    <div class="pin-dots" id="pinDots" aria-label="PIN progress"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="keypad" id="keypad">
+      <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+      <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+      <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+      <button type="button" data-key="clear">×</button><button type="button" data-key="0">0</button><button type="button" data-key="back">⌫</button>
+    </div>
+    <p class="hint">Hint: <span id="pinHint">••••••</span> ♥</p>
+    <p class="pin-status" id="pinStatus" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- STAGE 2: GIFT -->
+<div class="gate-stage gift-stage hidden-stage" id="giftStage" aria-hidden="true">
+  <div class="gift-stage-inner">
+    <div class="gift-scene-label" id="giftText">A little surprise for you</div>
+    <button class="gift-object" id="giftObject" type="button" aria-label="Open your birthday gift">
+      <span class="gift-shadow"></span>
+      <span class="gift-glow"></span>
+      <span class="gift-lid"><i></i></span>
+      <span class="gift-body"><i class="ribbon-v"></i><i class="ribbon-h"></i></span>
+      <span class="gift-light"></span>
+      <span class="gift-spark s1">✦</span><span class="gift-spark s2">✧</span><span class="gift-spark s3">✦</span>
+    </button>
+    <p class="gift-tap">tap the gift</p>
+  </div>
+</div>
+
+<div class="birthday-popup" id="birthdayPopup" aria-hidden="true">
+  <div class="birthday-popup-card">
+    <div class="popup-fireworks" id="fireworks" aria-hidden="true"></div>
+    <button class="birthday-popup-close" id="birthdayPopupClose" type="button">Close ×</button>
+    <div class="popup-cake">🎂</div>
+    <p class="popup-eyebrow">A LITTLE SURPRISE</p>
+    <h2>Happy Birthday!</h2>
+    <p>The most special you ♡</p>
+  </div>
+</div>
+
+<div class="story-shell" id="storyShell" aria-hidden="true">
+  <div class="progress" id="progress"></div>
+  <button class="sound-pill" id="soundPill" aria-label="Music controls"><span>♪</span><small id="miniSong">Music</small></button>
+
+  <main id="story">
+    <section class="scene birthday-scene" id="birthday">
+      <div class="scene-inner cinematic-center">
+        <div class="birthday-orb"><div class="orb-ring"></div><span class="cake">♛</span><i>✦</i><b>✧</b><strong>✦</strong></div>
+        <p class="eyebrow intro-line" id="birthdayEyebrow">A LITTLE CELEBRATION</p>
+        <h2 class="birthday-intro-title"><span id="birthdayLead">Happy Birthday,</span><br><em id="birthdayName">Chatrine!</em></h2>
+        <p class="sub intro-line" id="birthdaySubtitle">The most special you ♥</p>
+        <p class="intro-extra intro-line" id="birthdayExtra">A little moment made just for you.</p>
+      </div>
+    </section>
+
+    <section class="scene letter-scene" id="letter">
+      <div class="scene-inner letter-inner">
+        <div class="scene-title"><h2 class="letter-heading">A letter for you</h2><p class="letter-subtitle">Untuk orang paling manis dan paling cantik</p></div>
+        <article class="letter-card" id="letterCard">
+          <div class="corner corner-tl">✦</div><div class="corner corner-tr">✧</div><div class="corner corner-bl">✧</div><div class="corner corner-br">✦</div>
+          <div class="letter-line"></div>
+          <p data-letter="p1"></p><p data-letter="p2"></p><p data-letter="p3"></p><p data-letter="p4"></p><p data-letter="p5"></p>
+          <div class="ps"><span>P.S.</span><p data-letter="ps"></p></div>
+          <div class="signature">With all my love,<br><strong id="signature">Rifky ♥</strong></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene photos-scene" id="photos">
+      <div class="scene-inner photo-inner">
+        <div class="scene-title"><p class="eyebrow">A COLLECTION OF MEMORIES</p><h2>Your Photo <em>Memories</em></h2></div>
+        <div class="photo-collage" id="photoCollage"></div>
+        <p class="collage-tip">Tap a memory to open it ✦</p>
+      </div>
+    </section>
+
+    <section class="scene memories-scene" id="memories">
+      <div class="scene-inner memory-inner">
+        <div class="scene-title"><p class="eyebrow">OUR LITTLE STORY</p><h2>Memories We've<br><em>Written Together</em></h2></div>
+        <div class="memory-stack" id="timeline"></div>
+      </div>
+    </section>
+
+    <section class="scene music-scene" id="music">
+      <div class="scene-inner music-inner">
+        <div class="scene-title"><p class="eyebrow">YOUR SOUNDTRACK</p><h2>Special<br><em>Playlist</em></h2></div>
+        <div class="player-shell">
+          <div class="album-wrap"><div class="album" id="album"><span>♪</span></div><div class="orbit-dot"></div></div>
+          <div class="track-title" id="trackTitle">Song 1</div><div class="track-artist" id="trackArtist">Artist</div>
+          <input class="range" id="progressRange" type="range" min="0" max="100" value="0" aria-label="Song progress">
+          <div class="time"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+          <div class="controls"><button id="prevSong" type="button">‹</button><button class="play" id="playSong" type="button">▶</button><button id="nextSong" type="button">›</button></div>
+        </div>
+        <div class="playlist" id="playlist"></div>
+        <p class="audio-help">Your own songs go in <code>assets/music/</code> — edit CONFIG only.</p>
+      </div>
+    </section>
+
+    <section class="scene messages-scene" id="messages">
+      <div class="scene-inner messages-inner">
+        <div class="scene-title"><p class="eyebrow">A FEW WORDS FOR YOU</p><h2>Special<br><em>Messages</em></h2></div>
+        <div class="message-stack" id="messageStack"></div>
+      </div>
+    </section>
+
+    <section class="scene reasons-scene" id="reasons">
+      <div class="scene-inner jar-inner">
+        <div class="scene-title"><p class="eyebrow">FROM MY HEART TO YOURS</p><h2>Reasons I'm<br><em>Grateful for You</em></h2></div>
+        <div class="jar-wrap"><div class="jar-glow"></div><div class="jar" id="jar"><div class="jar-lid"></div><div class="jar-body"><span class="paper p1">♥</span><span class="paper p2">✦</span><span class="paper p3">♥</span><span class="paper p4">✧</span><span class="paper p5">♥</span></div></div></div>
+        <button class="share-jar" id="shakeJar" type="button">SHARE THE JAR <span>✦</span></button>
+        <div class="reason-card" id="reasonCard"><small>A LITTLE NOTE</small><span>Shake the jar and pick a note.</span></div>
+      </div>
+    </section>
+
+    <section class="scene ending-scene" id="ending">
+      <div class="scene-inner ending-inner">
+        <div class="final-orb"><span>♥</span><i>✦</i><b>✧</b><strong>✦</strong></div>
+        <p class="eyebrow">A FINAL LITTLE NOTE</p>
+        <h2>Happy Birthday,<br><em id="endingName">Chatrine.</em></h2>
+        <p class="sub">May your days always be filled<br>with beautiful moments.</p>
+        <div class="final-divider"></div><small class="tiny-end">made with a little care</small>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" type="button">×</button><div class="lightbox-memory-frame"><div class="lightbox-frame-corner tl">✦</div><div class="lightbox-frame-corner tr">✧</div><div class="lightbox-memory-no" id="lightboxLabel">MEMORY 01</div><div class="lightbox-photo-wrap"><img id="lightboxImage" alt="Memory"></div><div class="lightbox-caption" id="lightboxCaption"></div></div></div>
+<audio id="audio" preload="metadata"></audio>
+<script src="script.js"></script>
+</body>
+</html>
